@@ -163,13 +163,11 @@ class FontWriter
 					continue;
 				}
 
-				$ssfaid = 'AA';
 				$ttf = new TTFontFile($this->fontCache, $this->fontDescriptor);
 				$subsetCount = count($font['subsetfontids']);
 				for ($sfid = 0; $sfid < $subsetCount; $sfid++) {
 					$this->mpdf->fonts[$k]['n'][$sfid] = $this->mpdf->n + 1;  // NB an array for subset
-					$subsetname = 'MPDF' . $ssfaid . '+' . $font['name'];
-					$ssfaid++;
+					$subsetname = 'MPDF' . chr(65 + intdiv($sfid, 26)) . chr(65 + $sfid % 26) . '+' . $font['name'];
 
 					/* For some strange reason a subset ($sfid > 0) containing less than 97 characters causes an error
 					  so fill up the array */
@@ -480,7 +478,7 @@ class FontWriter
 				continue;
 			}
 
-			$width = (ord($character1) << 8) + ord($character2);
+			$width = (($character1 === '' ? 0 : ord($character1)) << 8) + ($character2 === '' ? 0 : ord($character2));
 
 			if ($width === 65535) {
 				$width = 0;

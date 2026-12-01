@@ -143,7 +143,7 @@ class Table extends Tag
 		$table['a'] = false;
 		$table['border_spacing_H'] = false;
 		$table['border_spacing_V'] = false;
-		$table['decimal_align'] = false;
+		$table['decimal_align'] = [];
 		$this->mpdf->Reset();
 		$this->mpdf->InlineProperties = [];
 		$this->mpdf->InlineBDF = []; // mPDF 6

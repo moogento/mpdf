@@ -607,16 +607,16 @@ class Svg
 			} // mPDF 6
 
 			if (stristr($x1, '%') !== false) {
-				$x1 = ($x1 + 0) / 100;
+				$x1 = (float) $x1 / 100;
 			}
 			if (stristr($x2, '%') !== false) {
-				$x2 = ($x2 + 0) / 100;
+				$x2 = (float) $x2 / 100;
 			}
 			if (stristr($y1, '%') !== false) {
-				$y1 = ($y1 + 0) / 100;
+				$y1 = (float) $y1 / 100;
 			}
 			if (stristr($y2, '%') !== false) {
-				$y2 = ($y2 + 0) / 100;
+				$y2 = (float) $y2 / 100;
 			}
 
 			// mPDF 5.0.042
@@ -862,22 +862,22 @@ class Svg
 			}
 
 			if (stristr($x1, '%') !== false) {
-				$x1 = ($x1 + 0) / 100;
+				$x1 = (float) $x1 / 100;
 			}
 			if (stristr($x0, '%') !== false) {
-				$x0 = ($x0 + 0) / 100;
+				$x0 = (float) $x0 / 100;
 			}
 			if (stristr($y1, '%') !== false) {
-				$y1 = ($y1 + 0) / 100;
+				$y1 = (float) $y1 / 100;
 			}
 			if (stristr($y0, '%') !== false) {
-				$y0 = ($y0 + 0) / 100;
+				$y0 = (float) $y0 / 100;
 			}
 			if (stristr($rx, '%') !== false) {
-				$rx = ($rx + 0) / 100;
+				$rx = (float) $rx / 100;
 			}
 			if (stristr($ry, '%') !== false) {
-				$ry = ($ry + 0) / 100;
+				$ry = (float) $ry / 100;
 			}
 
 			$bboxw = $w;
