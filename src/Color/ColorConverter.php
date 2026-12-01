@@ -53,7 +53,7 @@ class ColorConverter
 			$cstr = '';
 			if (is_array($c)) {
 				$c = array_pad($c, 6, 0);
-				$cstr = pack('a1ccccc', $c[0], $c[1] & 0xFF, $c[2] & 0xFF, $c[3] & 0xFF, $c[4] & 0xFF, $c[5] & 0xFF);
+				$cstr = pack('a1ccccc', $c[0], (int) $c[1] & 0xFF, (int) $c[2] & 0xFF, (int) $c[3] & 0xFF, (int) $c[4] & 0xFF, (int) $c[5] & 0xFF);
 			}
 
 			$this->cache[$color] = $cstr;
@@ -78,7 +78,7 @@ class ColorConverter
 		}
 
 		$c = array_pad($ret, 6, 0);
-		$cstr = pack('a1ccccc', $c[0], $c[1] & 0xFF, $c[2] & 0xFF, $c[3] & 0xFF, $c[4] & 0xFF, $c[5] & 0xFF);
+		$cstr = pack('a1ccccc', $c[0], (int) $c[1] & 0xFF, (int) $c[2] & 0xFF, (int) $c[3] & 0xFF, (int) $c[4] & 0xFF, (int) $c[5] & 0xFF);
 
 		return $cstr;
 	}
@@ -99,7 +99,7 @@ class ColorConverter
 			$ret = [1, max(0, ord($c[1]) - 32)];
 		}
 		$c = array_pad($ret, 6, 0);
-		$cstr = pack('a1ccccc', $c[0], $c[1] & 0xFF, $c[2] & 0xFF, $c[3] & 0xFF, $c[4] & 0xFF, $c[5] & 0xFF);
+		$cstr = pack('a1ccccc', $c[0], (int) $c[1] & 0xFF, (int) $c[2] & 0xFF, (int) $c[3] & 0xFF, (int) $c[4] & 0xFF, (int) $c[5] & 0xFF);
 
 		return $cstr;
 	}

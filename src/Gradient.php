@@ -68,7 +68,7 @@ class Gradient
 					$patch_array[$i]['points'][$j] = $bpcd;
 				}
 				$this->mpdf->gradients[$n]['stream'].=chr(floor($patch_array[$i]['points'][$j] / 256));
-				$this->mpdf->gradients[$n]['stream'].=chr(floor($patch_array[$i]['points'][$j] % 256));
+				$this->mpdf->gradients[$n]['stream'].=chr((int) $patch_array[$i]['points'][$j] % 256);
 			}
 			for ($j = 0; $j < count($patch_array[$i]['colors']); $j++) {
 				//each color component as 8 bit
@@ -80,10 +80,10 @@ class Gradient
 						$trans = true;
 					}
 				} elseif ($colspace === 'CMYK') {
-					$this->mpdf->gradients[$n]['stream'].=chr(ord($patch_array[$i]['colors'][$j][1]) * 2.55);
-					$this->mpdf->gradients[$n]['stream'].=chr(ord($patch_array[$i]['colors'][$j][2]) * 2.55);
-					$this->mpdf->gradients[$n]['stream'].=chr(ord($patch_array[$i]['colors'][$j][3]) * 2.55);
-					$this->mpdf->gradients[$n]['stream'].=chr(ord($patch_array[$i]['colors'][$j][4]) * 2.55);
+					$this->mpdf->gradients[$n]['stream'].=chr((int) (ord($patch_array[$i]['colors'][$j][1]) * 2.55));
+					$this->mpdf->gradients[$n]['stream'].=chr((int) (ord($patch_array[$i]['colors'][$j][2]) * 2.55));
+					$this->mpdf->gradients[$n]['stream'].=chr((int) (ord($patch_array[$i]['colors'][$j][3]) * 2.55));
+					$this->mpdf->gradients[$n]['stream'].=chr((int) (ord($patch_array[$i]['colors'][$j][4]) * 2.55));
 					if (isset($patch_array[$i]['colors'][$j][5]) && ord($patch_array[$i]['colors'][$j][5]) < 100) {
 						$trans = true;
 					}
@@ -103,7 +103,7 @@ class Gradient
 				for ($j = 0; $j < count($patch_array[$i]['points']); $j++) {
 					//each point as 16 bit
 					$this->mpdf->gradients[$n]['stream_trans'].=chr(floor($patch_array[$i]['points'][$j] / 256));
-					$this->mpdf->gradients[$n]['stream_trans'].=chr(floor($patch_array[$i]['points'][$j] % 256));
+					$this->mpdf->gradients[$n]['stream_trans'].=chr((int) $patch_array[$i]['points'][$j] % 256);
 				}
 				for ($j = 0; $j < count($patch_array[$i]['colors']); $j++) {
 					//each color component as 8 bit // OPACITY

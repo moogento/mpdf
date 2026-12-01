@@ -2302,7 +2302,7 @@ class CssManager
 
 			// WriteHTML parses all paths to full URLs; may be local file name
 			// DOCUMENT_ROOT is not returned on IIS
-			if (!empty($tr['scheme']) && $tr['host'] && !empty($_SERVER['DOCUMENT_ROOT'])) {
+			if (!empty($tr['scheme']) && !empty($tr['host']) && !empty($_SERVER['DOCUMENT_ROOT'])) {
 				$localpath = $_SERVER['DOCUMENT_ROOT'] . $tr['path'];
 			} elseif ($docroot) {
 				$localpath = $docroot . $tr['path'];
@@ -2318,7 +2318,9 @@ class CssManager
 			curl_setopt($ch, CURLOPT_HEADER, 0);
 			curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
 			$contents = curl_exec($ch);
-			curl_close($ch);
+			if (PHP_VERSION_ID < 80000) {
+				curl_close($ch);
+			}
 
 		}
 

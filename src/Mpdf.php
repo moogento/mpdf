@@ -4218,7 +4218,7 @@ class Mpdf implements \Psr\Log\LoggerAwareInterface
 						throw new \Mpdf\MpdfException(sprintf('Could not include font metric file "%s"', $file));
 					}
 					$i = count($this->fonts) + $this->extraFontSubsets + 1;
-					$this->fonts[$fontkey] = ['i' => $i, 'type' => 'core', 'name' => $this->CoreFonts[$fontkey], 'desc' => $desc, 'up' => $up, 'ut' => $ut, 'cw' => $cw];
+					$this->fonts[$fontkey] = ['i' => $i, 'type' => 'core', 'name' => $this->CoreFonts[$fontkey], 'desc' => $desc, 'up' => $up, 'ut' => $ut, 'cw' => $cw, 'haskernGPOS' => false];
 					if ($this->useKerning && isset($kerninfo)) {
 						$this->fonts[$fontkey]['kerninfo'] = $kerninfo;
 					}
@@ -5573,7 +5573,7 @@ class Mpdf implements \Psr\Log\LoggerAwareInterface
 			} else {
 				$tx = UtfString::code2utf($c);
 				if ($this->usingCoreFont) {
-					$tx = utf8_decode($tx);
+					$tx = mb_convert_encoding($tx, 'ISO-8859-1', 'UTF-8');
 				} else {
 					$tx = $this->writer->utf8ToUtf16BigEndian($tx, false);
 				}

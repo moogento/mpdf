@@ -331,7 +331,7 @@ class ImageProcessor implements \Psr\Log\LoggerAwareInterface
 					if (!$info) {
 						return $this->imageError($file, $firsttime, 'Error parsing temporary file (' . $tempfile . ') created with GD library to parse JPG(CMYK) image');
 					}
-					imagedestroy($im);
+					$this->destroyImage($im);
 					unlink($tempfile);
 					$info['type'] = 'jpg';
 					if ($firsttime) {
@@ -668,7 +668,7 @@ class ImageProcessor implements \Psr\Log\LoggerAwareInterface
 						return $this->imageError($file, $firsttime, 'Failed to create temporary image file (' . $tempfile_alpha . ') parsing PNG image with alpha channel (' . $errpng . ')');
 					}
 
-					imagedestroy($imgalpha);
+					$this->destroyImage($imgalpha);
 					// extract image without alpha channel
 					$imgplain = imagecreatetruecolor($w, $h);
 					imagealphablending($imgplain, false); // mPDF 5.7.2
@@ -679,7 +679,7 @@ class ImageProcessor implements \Psr\Log\LoggerAwareInterface
 					if (!$check) {
 						return $this->imageError($file, $firsttime, 'Failed to create temporary image file (' . $tempfile . ') parsing PNG image with alpha channel (' . $errpng . ')');
 					}
-					imagedestroy($imgplain);
+					$this->destroyImage($imgplain);
 					// embed mask image
 					$minfo = $this->getImage($tempfile_alpha, false);
 					unlink($tempfile_alpha);
@@ -757,7 +757,7 @@ class ImageProcessor implements \Psr\Log\LoggerAwareInterface
 				if (!$check) {
 					return $this->imageError($file, $firsttime, 'Failed to create temporary image file (' . $tempfile . ') parsing PNG image (' . $errpng . ')');
 				}
-				imagedestroy($im);
+				$this->destroyImage($im);
 				$info = $this->getImage($tempfile, false);
 				unlink($tempfile);
 				if (!$info) {
@@ -905,7 +905,7 @@ class ImageProcessor implements \Psr\Log\LoggerAwareInterface
 						if (!$info) {
 							return $this->imageError($file, $firsttime, 'Error parsing temporary file image object created with GD library to parse GIF image');
 						}
-						imagedestroy($im);
+						$this->destroyImage($im);
 					} else {
 						$check = @imagepng($im, $tempfile);
 						if (!$check) {
@@ -915,7 +915,7 @@ class ImageProcessor implements \Psr\Log\LoggerAwareInterface
 						if (!$info) {
 							return $this->imageError($file, $firsttime, 'Error parsing temporary file (' . $tempfile . ') created with GD library to parse GIF image');
 						}
-						imagedestroy($im);
+						$this->destroyImage($im);
 						unlink($tempfile);
 					}
 					$info['type'] = 'gif';
@@ -1060,7 +1060,7 @@ class ImageProcessor implements \Psr\Log\LoggerAwareInterface
 
 				$info = $this->getImage($tempfile, false);
 
-				imagedestroy($im);
+				$this->destroyImage($im);
 				unlink($tempfile);
 
 				if (!$info) {
@@ -1306,7 +1306,7 @@ class ImageProcessor implements \Psr\Log\LoggerAwareInterface
 				$info['trns'] = $trns;
 			}
 
-			imagedestroy($im);
+			$this->destroyImage($im);
 		}
 		return $info;
 	}
@@ -1431,6 +1431,13 @@ class ImageProcessor implements \Psr\Log\LoggerAwareInterface
 		$query = urldecode($query);
 
 		return $file . $query;
+	}
+
+	private function destroyImage($im)
+	{
+		if (PHP_VERSION_ID < 80000) {
+			imagedestroy($im);
+		}
 	}
 
 }
