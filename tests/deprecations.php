@@ -153,6 +153,17 @@ $cases = [
 		$mpdf->basepathIsLocal = false;
 		$method->invoke($manager->getValue($mpdf), $work . '/missing.css');
 	},
+	'missing stylesheet on a URL without a host' => function () use ($work) {
+		$manager = new \ReflectionProperty(\Mpdf\Mpdf::class, 'cssManager');
+		$method = new \ReflectionMethod(\Mpdf\CssManager::class, 'getFileContents');
+		if (PHP_VERSION_ID < 80100) {
+			$manager->setAccessible(true);
+			$method->setAccessible(true);
+		}
+		$mpdf = new \Mpdf\Mpdf();
+		$mpdf->basepathIsLocal = true;
+		$method->invoke($manager->getValue($mpdf), 'file://' . $work . '/missing.css');
+	},
 	'small caps with a core font' => function () use ($render, $words) {
 		$render('<p style="font-variant:small-caps">Café ' . $words . '</p>', ['mode' => 'c']);
 	},
